@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-HK" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Cut Studio 居家剪髮生活館｜推廣剪髮理念・小班體驗工作坊</title>
+    <!-- 載入 Google Fonts (Noto Sans TC & Plus Jakarta Sans) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- 載入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#F5F4F0',
+                        sand: '#E8E6E1',
+                        charcoal: '#2C2C2A',
+                        muted: '#6B6A65',
+                        terracotta: '#B6895B',
+                        terracottaDark: '#9A7045',
+                        sage: '#8FA394'
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', '"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', '"Noto Sans TC"', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F5F4F0;
+            color: #2C2C2A;
+            font-family: 'Noto Sans TC', sans-serif;
+            overflow-x: hidden;
+        }
+        .studio-card {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(44, 44, 42, 0.08);
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .studio-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px -10px rgba(44, 44, 42, 0.08);
+            border-color: rgba(182, 137, 91, 0.45);
+        }
+        .choice-card-active {
+            border-color: #8FA394 !important;
+            background-color: rgba(143, 163, 148, 0.12) !important;
+        }
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+    <!-- 1. 頂部導航列 (Sticky Navigation with Brand Text Icon) -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-charcoal/8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- 品牌純文字 Icon 與名稱 -->
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-[#D8D8D8] border border-charcoal/15 flex flex-col items-center justify-center text-white select-none shadow-sm group-hover:scale-[1.02] transition-transform duration-200 px-1 text-center leading-tight" aria-label="COOL CUT STUDIO 剪髮生活館 Icon">
+                    <span class="font-display font-bold text-[7.5px] tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">COOL CUT</span>
+                    <span class="font-display font-bold text-[7.5px] tracking-tight drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">STUDIO</span>
+                    <span class="text-[6.5px] font-medium tracking-wider mt-0.5 drop-shadow-[0_1px_1px_rgba(0,0,0,0.18)]">剪髮生活館</span>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg sm:text-xl tracking-tight text-charcoal block leading-none">COOL CUT STUDIO</span>
+                    <span class="text-[11px] sm:text-xs text-muted tracking-widest mt-1 block">剪髮生活館・小班體驗工作坊</span>
+                </div>
+            </a>
+
+            <!-- 桌面版導航連結 -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-muted">
+                <a href="#mission" class="hover:text-charcoal transition-colors">成立理念</a>
+                <a href="#courses" class="hover:text-charcoal transition-colors">體驗課程</a>
+                <a href="#about" class="hover:text-charcoal transition-colors">關於我們</a>
+                <a href="#faq" class="hover:text-charcoal transition-colors">常見問題</a>
+                <a href="#booking" class="px-5 py-2.5 rounded-full bg-charcoal text-cream hover:bg-terracotta transition-colors shadow-sm">
+                    預約體驗課
+                </a>
+            </nav>
+
+            <!-- 手機版選單按鈕 -->
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl text-charcoal hover:bg-sand transition-colors" aria-label="開啟選單">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- 手機版下拉選單 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cream border-b border-charcoal/10 px-4 pt-2 pb-5 space-y-2">
+            <a href="#mission" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">成立理念</a>
+            <a href="#courses" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">體驗課程</a>
+            <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">關於我們</a>
+            <a href="#faq" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-charcoal hover:bg-sand">常見問題</a>
+            <a href="#booking" class="mobile-link block px-4 py-3 rounded-xl text-sm font-semibold text-center bg-charcoal text-cream mt-2">立即預約小班體驗</a>
+        </div>
+    </header>
+
+    <!-- 2. 主視覺區塊 (Hero Section) -->
+    <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+        <!-- 背景柔和裝飾圓圈 -->
+        <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-terracotta/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/2 -left-24 w-72 h-72 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- 左側主文案 -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sand border border-charcoal/8 text-xs font-medium text-charcoal">
+                        <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                        新蒲崗 Trium Lab・小班教授（建議 4–6 人）
+                    </div>
+
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-bold tracking-tight text-charcoal leading-[1.2]">
+                        讀懂髮型結構邏輯，<br>
+                        <span class="text-terracotta">由淺入深</span>體驗剪髮美學。
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        我們致力推廣剪髮理念，專為對剪髮有興趣、想加深了解理髮工藝的人而設。透過<strong class="text-charcoal font-medium">2 小時小班教授、理解原理及親手體驗</strong>，讓零基礎的你也能輕鬆掌握日常修剪技巧，感受剪刀與髮絲之間的工藝溫度。
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="#courses" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-charcoal text-cream font-medium text-sm sm:text-base hover:bg-terracotta transition-colors shadow-sm text-center">
+                            探索體驗課程
+                        </a>
+                        <a href="#booking" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white border border-charcoal/15 text-charcoal font-medium text-sm sm:text-base hover:bg-sand transition-colors text-center">
+                            查詢時間與報名
+                        </a>
+                    </div>
+
+                    <!-- 核心價值微標籤 -->
+                    <div class="pt-4 grid grid-cols-3 gap-4 max-w-md mx-auto lg:mx-0 border-t border-charcoal/10">
+                        <div>
+                            <p class="font-bold text-charcoal text-sm sm:text-base">建議 4–6 人</p>
+                            <p class="text-xs text-muted mt-0.5">小班教授・細心指導</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-charcoal text-sm sm:text-base">2 小時體驗</p>
+                            <p class="text-xs text-muted mt-0.5">理解原理・由淺入深</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-charcoal text-sm sm:text-base">假人頭實操</p>
+                            <p class="text-xs text-muted mt-0.5">齊備練習工具與頭模</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側視覺概念卡片 -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-[32px] p-6 sm:p-8 border border-charcoal/10 shadow-xl shadow-charcoal/5 relative">
+                        <div class="flex items-center justify-between pb-5 border-b border-charcoal/8">
+                            <div class="flex items-center gap-3">
+                                <!-- 品牌純文字 Icon 展示 -->
+                                <div class="w-12 h-12 rounded-xl bg-[#D8D8D8] border border-charcoal/15 flex flex-col items-center justify-center text-white select-none px-1 text-center leading-tight">
+                                    <span class="font-display font-bold text-[8px] tracking-tight">COOL CUT</span>
+                                    <span class="font-display font-bold text-[8px] tracking-tight">STUDIO</span>
+                                    <span class="text-[6.5px] font-medium tracking-wider mt-0.5">剪髮生活館</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs font-semibold tracking-wider uppercase text-muted block">Brand Identity</span>
+                                    <span class="text-xs text-charcoal font-medium">韓系極簡・實用美學</span>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-sand text-xs font-medium text-charcoal">零基礎友善</span>
+                        </div>
+
+                        <div class="py-6 space-y-5">
+                            <!-- 步驟示意 1 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream">
+                                <div class="w-10 h-10 rounded-xl bg-terracotta/15 text-terracotta flex items-center justify-center font-display font-bold shrink-0">01</div>
+                                <div>
+                                    <h3 class="font-bold text-charcoal text-sm sm:text-base">理解頭髮生長與頭型結構</h3>
+                                    <p class="text-xs sm:text-sm text-muted mt-1">不死背公式，先理解頭骨分區、輪廓邊框與層次角度，明白「為什麼這樣剪」。</p>
+                                </div>
+                            </div>
+
+                            <!-- 步驟示意 2 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream">
+                                <div class="w-10 h-10 rounded-xl bg-sage/20 text-sage flex items-center justify-center font-display font-bold shrink-0">02</div>
+                                <div>
+                                    <h3 class="font-bold text-charcoal text-sm sm:text-base">安全握剪與日常修剪手法</h3>
+                                    <p class="text-xs sm:text-sm text-muted mt-1">在練習假人頭上體驗邊緣輪廓、瀏海與基本層次，並延伸至男士／小童日常修剪與基礎造型。</p>
+                                </div>
+                            </div>
+
+                            <!-- 步驟示意 3 -->
+                            <div class="flex items-start gap-4 p-4 rounded-2xl bg-cream">
+                                <div class="w-10 h-10 rounded-xl bg-charcoal/10 text-charcoal flex items-center justify-center font-display font-bold shrink-0">03</div>
+                                <div>
+                                    <h3 class="font-bold text-charcoal text-sm sm:text-base">把生活美學帶回日常家庭</h3>
+                                    <p class="text-xs sm:text-sm text-muted mt-1">將課堂所學應用於自我整理、親子陪伴或幫伴侶及家人修剪，增進日常互動溫度。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-3 border-t border-charcoal/8 flex items-center justify-between text-xs text-muted">
+                            <span>📍 新蒲崗 Trium Lab</span>
+                            <span class="text-charcoal font-semibold">小班教授</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 成立目的 (Company Purpose) -->
+    <section id="mission" class="py-20 bg-sand/60 border-y border-charcoal/6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-14">
+                <span class="text-xs font-bold tracking-[0.2em] uppercase text-terracotta">Our Purpose</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-charcoal">成立目的：推廣剪髮理念，讓理髮回歸理解與體驗</h2>
+                <p class="text-muted text-sm sm:text-base leading-relaxed">
+                    我們創辦 Cool Cut Studio 的初心，是希望打破傳統髮廊「只做服務、不講原理」的距離感。為所有對剪髮感興趣、想加深了解髮型工藝的人提供一個輕鬆無壓力的學習空間，由淺入深，從理解結構出發，透過親手體驗發現剪髮的樂趣。
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 卡片 1 -->
+                <div class="studio-card rounded-3xl p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-terracotta/15 text-terracotta flex items-center justify-center text-xl">
+                        🧭
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal">由淺入深・重視邏輯理解</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        剪髮不只是機械式動剪刀，更是一門結合幾何輪廓與髮質特性的工藝。我們從最基礎的分區與梳髮開始拆解，讓你真正看懂髮型變化背後的原理。
+                    </p>
+                </div>
+
+                <!-- 卡片 2 -->
+                <div class="studio-card rounded-3xl p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-sage/20 text-sage flex items-center justify-center text-xl">
+                        ✂️
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal">親手體驗・零壓力實踐</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        課堂提供專業仿真練習假人頭及全套安全工具，學員可以在無心理負擔的環境下反覆嘗試握剪、打薄與修邊，在動手過程中累積真實手感與成功感。
+                    </p>
+                </div>
+
+                <!-- 卡片 3 -->
+                <div class="studio-card rounded-3xl p-7 sm:p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-charcoal/10 text-charcoal flex items-center justify-center text-xl">
+                        🤍
+                    </div>
+                    <h3 class="text-lg font-bold text-charcoal">小班教授・陪伴式生活應用</h3>
+                    <p class="text-sm text-muted leading-relaxed">
+                        堅持小班教授模式，確保每位對剪髮充滿好奇的學員都能獲得細心指導。無論你想自我增值、整理日常儀容，或為家人與伴侶修剪，都能找到合適切入點。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 興趣班內容 (Workshops & Curriculum) -->
+    <section id="courses" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-terracotta">Workshops & Curriculum</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-charcoal">由淺入深・剪髮體驗課程系列</h2>
+                    <p class="text-muted text-sm sm:text-base max-w-xl">
+                        全系列採用「小班教授（建議 4–6 人）」模式，每節 2 小時，以理解原理及親手體驗為核心。所有課程均提供練習假人頭及全套工具借用。
+                    </p>
+                </div>
+
+                <!-- 互動篩選標籤 -->
+                <div class="flex flex-wrap gap-2" id="course-filters">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-charcoal text-cream transition-all">全部課程 (2)</button>
+                    <button type="button" data-filter="beginner" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-sand text-charcoal hover:bg-terracotta/20 transition-all">零基礎入門體驗班</button>
+                    <button type="button" data-filter="advanced" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-sand text-charcoal hover:bg-terracotta/20 transition-all">進階實用班</button>
+                </div>
+            </div>
+
+            <!-- 課程卡片網格（兩大核心課程級別） -->
+            <div class="grid md:grid-cols-2 gap-6 sm:gap-8" id="course-grid">
+
+                <!-- 課程 1：零基礎入門體驗班 -->
+                <div class="course-card studio-card rounded-[28px] p-7 sm:p-8 flex flex-col justify-between" data-category="beginner">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-terracotta/15 text-terracotta text-xs font-bold">第一階・零基礎入門體驗班</span>
+                            <span class="text-xs font-medium text-muted">小班教授・2 小時</span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-charcoal">《零基礎入門體驗班：安全握剪、頭骨結構與基礎層次》</h3>
+                            <p class="text-2xl font-display font-bold text-terracotta mt-2">$380 <span class="text-xs font-sans font-normal text-muted">/ 位（2 小時體驗，包借用工具及練習假人頭）</span></p>
+                        </div>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            專為零基礎、對剪髮充滿好奇的朋友而設。由淺入深認識安全握剪與工具操作、頭骨結構與分區邏輯，親手在練習假人頭上體驗實用邊緣輪廓與瀏海修剪，並理解基本層次角度原理。
+                        </p>
+
+                        <div class="space-y-2.5 pt-2 border-t border-charcoal/8">
+                            <p class="text-xs font-bold uppercase tracking-wider text-charcoal">課程理解與體驗重點：</p>
+                            <ul class="space-y-2 text-sm text-muted">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-terracotta font-bold">•</span>
+                                    <span>安全握剪與工具操作：認識平剪、牙剪與分區梳夾的穩定控制手法</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-terracotta font-bold">•</span>
+                                    <span>頭骨結構、輪廓與瀏海修剪：掌握頭型分區邏輯，修整實用邊緣輪廓與瀏海</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-terracotta font-bold">•</span>
+                                    <span>基本層次角度原理：理解提拉角度如何影響重量與蓬鬆度，建立自然層次</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="button" onclick="selectCourseAndScroll('zero-basic')" class="w-full py-3.5 rounded-2xl bg-charcoal text-cream font-medium text-sm hover:bg-terracotta transition-colors">
+                            選擇此課程登記優先名額
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 課程 2：進階實用班（涵蓋男士／小童日常修剪與基礎造型原理） -->
+                <div class="course-card studio-card rounded-[28px] p-7 sm:p-8 flex flex-col justify-between ring-1 ring-terracotta/30" data-category="advanced">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-3 py-1 rounded-full bg-sage/20 text-sage text-xs font-bold">第二階・進階實用班</span>
+                            <span class="text-xs font-medium text-muted">小班教授・2 小時</span>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-charcoal">《進階實用班：男士／小童日常修剪與基礎造型原理》</h3>
+                            <p class="text-2xl font-display font-bold text-terracotta mt-2">$480 <span class="text-xs font-sans font-normal text-muted">/ 位（2 小時實操，包借用電剪、限位梳及練習假人頭）</span></p>
+                        </div>
+
+                        <p class="text-sm text-muted leading-relaxed">
+                            專為希望為家人、伴侶或孩子打理清爽髮型的學員而設。課程涵蓋<strong class="text-charcoal font-medium">男士／小童日常修剪與基礎造型原理</strong>，系統拆解男士鬢角與後頸漸層維護、小童日常修剪，以及居家吹整與基礎造型邏輯。
+                        </p>
+
+                        <div class="space-y-2.5 pt-2 border-t border-charcoal/8">
+                            <p class="text-xs font-bold uppercase tracking-wider text-charcoal">課程涵蓋與實操重點：</p>
+                            <ul class="space-y-2 text-sm text-muted">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sage font-bold">•</span>
+                                    <span>男士鬢角與後頸漸層維護：配合限位梳與分區技巧，修出俐落乾淨的日常輪廓</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sage font-bold">•</span>
+                                    <span>小童日常修剪技巧：掌握自然銜接與柔和過渡，讓小朋友日常髮型清爽易打理</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-sage font-bold">•</span>
+                                    <span>居家吹整與基礎造型原理：理解風向、髮流與輪廓支撐，輕鬆整理自然造型</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="pt-6">
+                        <button type="button" onclick="selectCourseAndScroll('advanced-practical')" class="w-full py-3.5 rounded-2xl bg-charcoal text-cream font-medium text-sm hover:bg-terracotta transition-colors">
+                            選擇此課程登記優先名額
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 關於我們 (About Us & Founder Bio) -->
+    <section id="about" class="py-20 bg-sand/50 border-y border-charcoal/6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- 左側：工作室特色卡片 -->
+                <div class="lg:col-span-5 order-2 lg:order-1">
+                    <div class="bg-white rounded-[32px] p-7 sm:p-9 border border-charcoal/8 shadow-sm space-y-6">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl bg-cream flex items-center justify-center text-terracotta font-display font-bold text-lg border border-terracotta/20">
+                                V
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-charcoal">Studio Philosophy</h4>
+                                <p class="text-xs text-muted">由淺入深・理解及體驗為主</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="p-4 rounded-2xl bg-cream/80 space-y-1.5">
+                                <span class="text-lg">✂️</span>
+                                <h5 class="text-sm font-bold text-charcoal">專注舒適工作室</h5>
+                                <p class="text-xs text-muted leading-relaxed">光線充足且整潔寧靜的教學空間，讓你專心觀察每一寸髮型層次與線條。</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-cream/80 space-y-1.5">
+                                <span class="text-lg">🌱</span>
+                                <h5 class="text-sm font-bold text-charcoal">由淺入深教學法</h5>
+                                <p class="text-xs text-muted leading-relaxed">不設任何技術門檻，從認識原理到親手實操，循序漸進建立信心。</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-cream/80 space-y-1.5">
+                                <span class="text-lg">👥</span>
+                                <h5 class="text-sm font-bold text-charcoal">小班教授互動</h5>
+                                <p class="text-xs text-muted leading-relaxed">堅持小班制授課，讓每位學員都能與導師充分交流、即時發問與調整。</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-cream/80 space-y-1.5">
+                                <span class="text-lg">🩺</span>
+                                <h5 class="text-sm font-bold text-charcoal">急救安全認證</h5>
+                                <p class="text-xs text-muted leading-relaxed">導師持專業急救證書，課堂將安全防護融入每一個握剪與操作細節。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：創辦人故事 -->
+                <div class="lg:col-span-7 order-1 lg:order-2 space-y-6">
+                    <span class="text-xs font-bold tracking-[0.2em] uppercase text-terracotta">About Founder</span>
+                    <h2 class="text-2xl sm:text-4xl font-bold text-charcoal leading-tight">
+                        把跨連鎖髮廊的專業洞察，<br class="hidden sm:inline">轉化為「人人都懂」的剪髮美學課
+                    </h2>
+                    <div class="space-y-4 text-sm sm:text-base text-muted leading-relaxed">
+                        <p>
+                            你好，我是 Cool Cut Studio 的創辦人 <strong class="text-charcoal">Vic</strong>。過去我曾在香港不同的連鎖店工作，專注為各類顧客提供個人化的<strong class="text-charcoal">造型意見、髮型改造及頭髮護理</strong>服務，深入觀察不同頭型輪廓、髮質特性與日常打理需求。
+                        </p>
+                        <p>
+                            在與顧客交流的過程中，我發現許多人其實對「頭髮是如何被剪出層次的」充滿好奇，也希望學會如何透過合適的修剪與護理維持日常造型，卻往往因為害怕出錯或不懂背後原理而卻步。結合我多年提供造型與護理建議的耐心經驗，以及考獲的<strong class="text-charcoal">急救安全認證</strong>，我創立了這間以「推廣剪髮理念」為初心的體驗工作室。
+                        </p>
+                        <p>
+                            在這裡，我們不賣弄艱深的沙龍術語，而是將專業髮廊的造型與護理知識系統化整理，以<strong class="text-charcoal">小班教授、由淺入深、理解及體驗為主</strong>的方式，陪伴每位對剪髮感興趣的朋友，從零開始讀懂髮型結構，親手體驗理髮工藝的純粹樂趣。
+                        </p>
+                    </div>
+
+                    <div class="pt-2 flex flex-wrap gap-6 border-t border-charcoal/10">
+    <!-- 7. 地點、聯絡方式與首輪優先預約登記表單 (Location, Contact & Waitlist Booking Form) -->
+    <section id="booking" class="py-20 bg-charcoal text-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12">
+
+                <!-- 左側：工作室地點與聯絡方式 -->
+                <div class="lg:col-span-5 space-y-8">
+                    <div class="space-y-3">
+                        <span class="text-xs font-bold tracking-[0.2em] uppercase text-terracotta">Priority Waitlist & Contact</span>
+                        <h2 class="text-2xl sm:text-4xl font-bold text-white leading-tight">線上預約登記<br>首輪小班優先名額</h2>
+                        <p class="text-sm text-cream/80 leading-relaxed">
+                            目前處於籌備預熱期，免費登記首輪優先名額，無需預先付款。我們堅持建議 4–6 人小班教授，確定開班日期後將按登記順序優先私訊通知留位。
+                        </p>
+                    </div>
+
+                    <div class="space-y-5 pt-2">
+                        <!-- 地點 -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-terracotta shrink-0">
+                                📍
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">工作室地點</h4>
+                                <p class="text-xs sm:text-sm text-cream/85 mt-1 leading-relaxed">
+                                    新蒲崗 Trium Lab
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 預設上課時段 -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-sage shrink-0">
+                                🕒
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-white text-sm">預設上課時段（每堂約 2 小時）</h4>
+                                <p class="text-xs sm:text-sm text-cream/85 mt-1 leading-relaxed">
+                                    早上時段：10:00 – 12:00<br>
+                                    下午時段：14:30 – 16:30<br>
+                                    <span class="text-cream/65 text-xs">建議 4–6 人小班｜無需自備任何剪髮工具</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- 聯絡方式 -->
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-terracotta shrink-0">
+                                💬
+                            </div>
+                            <div class="space-y-2.5">
+                                <h4 class="font-bold text-white text-sm">官方 Instagram 聯絡渠道</h4>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <a href="https://www.instagram.com/coolcutstudiohk/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-terracotta text-xs font-medium text-white transition-colors">
+                                        <span>Instagram: @coolcutstudiohk</span>
+                                    </a>
+                                    <button type="button" onclick="copyContactInfo()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-sage text-xs font-medium text-white transition-colors">
+                                        <span>複製 IG 私訊查詢範本</span>
+                                    </button>
+                                </div>
+                                <p id="copy-toast" class="text-xs text-sage hidden">✓ 已複製查詢訊息，可直接前往 IG (@coolcutstudiohk) 私訊貼上！</p>
+                            </div>
+                        </div>
+
+                        <!-- 已儲存的本機預約紀錄提示（如有） -->
+                        <div id="saved-history-box" class="hidden p-4 rounded-2xl bg-white/8 border border-white/15 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold text-sage">✓ 你在此瀏覽器已有優先登記紀錄</span>
+                                <button type="button" onclick="clearSavedBooking()" class="text-[11px] text-cream/60 hover:text-white underline">清除紀錄</button>
+                            </div>
+                            <p id="saved-history-preview" class="text-xs text-cream/80 leading-relaxed"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 右側：互動式首輪優先預約登記表單 -->
+                <div class="lg:col-span-7">
+                    <div class="bg-cream text-charcoal rounded-[32px] p-6 sm:p-9 shadow-2xl">
+                        <!-- 籌備預熱期免費登記提示橫幅 -->
+                        <div class="mb-6 p-3.5 rounded-2xl bg-sage/15 border border-sage/35 flex items-start sm:items-center gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-sage shrink-0 mt-1 sm:mt-0"></span>
+                            <p class="text-xs sm:text-sm font-medium text-charcoal">
+                                目前處於籌備預熱期，<strong class="font-bold">免費登記首輪優先名額，無需預先付款</strong>。開放正式預約時將優先通知留位。
+                            </p>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-charcoal mb-5">首輪小班優先預約登記表</h3>
+
+                        <form id="booking-form" class="space-y-5">
+                            <!-- 1. 聯絡稱呼 & 2. 聯絡方式 -->
+                            <div class="grid sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="student-name" class="block text-xs font-bold text-charcoal mb-1.5">1. 聯絡稱呼／姓名 *</label>
+                                    <input type="text" id="student-name" required placeholder="例如：陳小姐 / Alex" class="w-full px-4 py-3 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-sage transition-colors">
+                                </div>
+                                <div>
+                                    <div class="flex items-center justify-between mb-1.5">
+                                        <label for="student-contact" class="block text-xs font-bold text-charcoal">2. 聯絡方式 *</label>
+                                        <div class="inline-flex rounded-lg bg-sand p-0.5 text-[11px]">
+                                            <button type="button" id="contact-type-ig" onclick="setContactType('IG')" class="px-2 py-0.5 rounded-md bg-charcoal text-cream font-medium transition-colors">IG 帳號</button>
+                                            <button type="button" id="contact-type-wa" onclick="setContactType('WhatsApp')" class="px-2 py-0.5 rounded-md text-charcoal font-medium transition-colors">WhatsApp</button>
+                                        </div>
+                                    </div>
+                                    <input type="text" id="student-contact" required placeholder="例如：@yourname" class="w-full px-4 py-3 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-sage transition-colors">
+                                </div>
+                            </div>
+
+                            <!-- 3. 選擇課程（單選卡片） -->
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal mb-2">3. 選擇課程（單選）*</label>
+                                <div class="grid sm:grid-cols-2 gap-3" id="course-radio-group">
+                                    <label class="course-option-card choice-card-active cursor-pointer rounded-2xl p-4 bg-white border-2 border-charcoal/12 transition-all flex items-start gap-3">
+                                        <input type="radio" name="course_choice" value="零基礎入門體驗班（約 2 小時）" checked class="mt-1 accent-[#8FA394]">
+                                        <div>
+                                            <span class="text-xs font-bold text-terracotta block">第一階・零基礎友善</span>
+                                            <span class="text-sm font-bold text-charcoal block mt-0.5">零基礎入門體驗班</span>
+                                            <span class="text-xs text-muted block mt-1">約 2 小時｜安全持刀、工具運用與頭髮分區結構</span>
+                                        </div>
+                                    </label>
+
+                                    <label class="course-option-card cursor-pointer rounded-2xl p-4 bg-white border-2 border-charcoal/12 transition-all flex items-start gap-3">
+                                        <input type="radio" name="course_choice" value="進階實用班（男士／小童日常修剪與基礎造型原理・約 2 小時）" class="mt-1 accent-[#8FA394]">
+                                        <div>
+                                            <span class="text-xs font-bold text-sage block">第二階・日常實操</span>
+                                            <span class="text-sm font-bold text-charcoal block mt-0.5">進階實用班</span>
+                                            <span class="text-xs text-muted block mt-1">約 2 小時｜男士／小童日常修剪與基礎造型原理</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- 4. 偏好的上課日子（多選標籤） -->
+                            <div>
+                                <label class="block text-xs font-bold text-charcoal mb-2">4. 偏好的上課日子（可多選）*</label>
+                                <div class="flex flex-wrap gap-2.5" id="preferred-days-group">
+                                    <label class="day-pill cursor-pointer select-none">
+                                        <input type="checkbox" name="preferred_days" value="平日（週一至五）" class="sr-only">
+                                        <span class="inline-block px-4 py-2.5 rounded-xl bg-white border border-charcoal/15 text-xs sm:text-sm font-medium text-charcoal transition-all">平日（週一至五）</span>
+                                    </label>
+                                    <label class="day-pill cursor-pointer select-none">
+                                        <input type="checkbox" name="preferred_days" value="週六" checked class="sr-only">
+                                        <span class="inline-block px-4 py-2.5 rounded-xl bg-charcoal text-cream border border-charcoal text-xs sm:text-sm font-medium transition-all">週六</span>
+                                    </label>
+                                    <label class="day-pill cursor-pointer select-none">
+                                        <input type="checkbox" name="preferred_days" value="週日" checked class="sr-only">
+                                        <span class="inline-block px-4 py-2.5 rounded-xl bg-charcoal text-cream border border-charcoal text-xs sm:text-sm font-medium transition-all">週日</span>
+                                    </label>
+                                </div>
+                                <p id="day-error-msg" class="text-xs text-terracottaDark mt-1.5 hidden">請至少選擇一個偏好的上課日子。</p>
+                            </div>
+
+                            <!-- 5. 預設上課時段（早上時段 / 下午時段） & 6. 人數 -->
+                            <div class="grid sm:grid-cols-12 gap-4 items-start">
+                                <div class="sm:col-span-8">
+                                    <label class="block text-xs font-bold text-charcoal mb-2">5. 預設上課時段（預設早上時段，可複選）*</label>
+                                    <div class="grid grid-cols-2 gap-3" id="timeslot-group">
+                                        <label class="slot-card choice-card-active cursor-pointer rounded-2xl p-3.5 bg-white border-2 border-charcoal/12 transition-all flex items-start gap-2.5">
+                                            <input type="checkbox" name="preferred_slots" value="早上時段（10:00 – 12:00）" checked class="mt-0.5 accent-[#8FA394]">
+                                            <div>
+                                                <span class="text-xs sm:text-sm font-bold text-charcoal block">早上時段</span>
+                                                <span class="text-[11px] sm:text-xs text-muted block mt-0.5">10:00 – 12:00</span>
+                                            </div>
+                                        </label>
+
+                                        <label class="slot-card cursor-pointer rounded-2xl p-3.5 bg-white border-2 border-charcoal/12 transition-all flex items-start gap-2.5">
+                                            <input type="checkbox" name="preferred_slots" value="下午時段（14:30 – 16:30）" class="mt-0.5 accent-[#8FA394]">
+                                            <div>
+                                                <span class="text-xs sm:text-sm font-bold text-charcoal block">下午時段</span>
+                                                <span class="text-[11px] sm:text-xs text-muted block mt-0.5">14:30 – 16:30</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <p id="slot-error-msg" class="text-xs text-terracottaDark mt-1.5 hidden">請至少選擇「早上時段」或「下午時段」。</p>
+                                </div>
+
+                                <div class="sm:col-span-4">
+                                    <label for="participants" class="block text-xs font-bold text-charcoal mb-2">6. 登記人數 *</label>
+                                    <select id="participants" class="w-full px-3.5 py-3.5 rounded-2xl bg-white border border-charcoal/15 text-sm font-medium text-charcoal focus:outline-none focus:border-sage transition-colors">
+                                        <option value="1 人" selected>1 人（預設）</option>
+                                        <option value="2 人同行">2 人同行</option>
+                                    </select>
+                                    <span class="text-[11px] text-muted block mt-1.5">建議 4–6 人小班制</span>
+                                </div>
+                            </div>
+
+                            <!-- 7. 備註／想學的重點 -->
+                            <div>
+                                <label for="notes" class="block text-xs font-bold text-charcoal mb-1.5">7. 備註／想學的重點（選填）</label>
+                                <textarea id="notes" rows="2" placeholder="例如：想幫小朋友修瀏海、幫伴侶修剪兩側與後頸輪廓..." class="w-full px-4 py-3 rounded-xl bg-white border border-charcoal/15 text-sm focus:outline-none focus:border-sage transition-colors"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-charcoal text-cream font-bold text-base hover:bg-terracotta transition-all shadow-md">
+                                送出預約登記（免費預留首輪優先名額）
+                            </button>
+                        </form>
+
+                        <!-- 提交後的質感確認卡片 -->
+                        <div id="booking-result" class="hidden mt-6 p-6 rounded-2xl bg-sand border-2 border-sage/50 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm sm:text-base font-bold text-charcoal flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-sage"></span>
+                                    已生成首輪優先名額登記摘要！
+                                </span>
+                                <button type="button" onclick="resetBookingForm()" class="text-xs text-muted underline hover:text-charcoal">修改資料</button>
+                            </div>
+                            <p class="text-xs text-muted leading-relaxed">
+                                系統已為你儲存此登記紀錄。建議點擊下方「一鍵複製預約資料」並前往 IG 私訊我們，方便為你作雙重確認：
+                            </p>
+                            <pre id="booking-summary-text" class="text-xs sm:text-sm text-charcoal bg-white p-4 rounded-xl border border-charcoal/10 whitespace-pre-wrap font-sans leading-relaxed"></pre>
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button type="button" onclick="copyBookingSummary()" class="flex-1 py-3.5 px-4 rounded-xl bg-charcoal text-cream text-xs sm:text-sm font-bold hover:bg-sage transition-colors">
+                                    一鍵複製預約資料
+                                </button>
+                                <a href="https://www.instagram.com/coolcutstudiohk/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-4 rounded-xl bg-terracotta text-white text-xs sm:text-sm font-bold hover:bg-terracottaDark transition-colors text-center">
+                                    一鍵前往 IG (@coolcutstudiohk) 私訊確認
+                                </a>
+                            </div>
+                            <p id="summary-copied-msg" class="text-xs text-charcoal font-bold bg-sage/20 px-3 py-2 rounded-lg hidden">✓ 預約資料已複製！請點擊右側按鈕前往 IG (@coolcutstudiohk) 貼上發送即可。</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. 頁尾 (Footer with Brand Text Icon) -->
+    <footer class="bg-charcoal border-t border-white/10 py-10 text-cream/60 text-xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-lg bg-[#D8D8D8] border border-white/15 flex flex-col items-center justify-center text-white select-none px-1 text-center leading-tight shrink-0">
+                    <span class="font-display font-bold text-[7px] tracking-tight">COOL CUT</span>
+                    <span class="font-display font-bold text-[7px] tracking-tight">STUDIO</span>
+                    <span class="text-[6px] font-medium tracking-wider mt-0.5">剪髮生活館</span>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-white text-sm">COOL CUT STUDIO</span>
+                    <span>・剪髮生活館</span>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <span>📍 新蒲崗 Trium Lab</span>
+                <a href="https://www.instagram.com/coolcutstudiohk/" target="_blank" rel="noopener noreferrer" class="text-cream/85 hover:text-terracotta transition-colors">IG: @coolcutstudiohk</a>
+            </div>
+            <p>© <span id="current-year"></span> COOL CUT STUDIO. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 互動腳本 (確保在 DOMContentLoaded 後安全執行) -->
+    <script>
+        let currentContactType = 'IG';
+        const STORAGE_KEY = 'coolcutstudio_waitlist_v1';
+
+        // 安全複製文字到剪貼簿的工具函式
+        function safeCopyToClipboard(text, callback) {
+            try {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = text;
+                tempTextarea.style.position = 'fixed';
+                tempTextarea.style.opacity = '0';
+                document.body.appendChild(tempTextarea);
+                tempTextarea.focus();
+                tempTextarea.select();
+                const successful = document.execCommand('copy');
+                document.body.removeChild(tempTextarea);
+                if (successful && typeof callback === 'function') {
+                    callback();
+                }
+            } catch (err) {
+                console.error('複製失敗:', err);
+            }
+        }
+
+        // 切換聯絡方式（IG 帳號 / WhatsApp）
+        function setContactType(type) {
+            currentContactType = type;
+            const igBtn = document.getElementById('contact-type-ig');
+            const waBtn = document.getElementById('contact-type-wa');
+            const inputEl = document.getElementById('student-contact');
+            if (!igBtn || !waBtn || !inputEl) return;
+
+            if (type === 'IG') {
+                igBtn.classList.add('bg-charcoal', 'text-cream');
+                waBtn.classList.remove('bg-charcoal', 'text-cream');
+                inputEl.placeholder = '例如：@yourname';
+            } else {
+                waBtn.classList.add('bg-charcoal', 'text-cream');
+                igBtn.classList.remove('bg-charcoal', 'text-cream');
+                inputEl.placeholder = '例如：9123 4567';
+            }
+        }
+
+        // 點擊課程卡片直接選取對應單選項目並平滑滾動至預約區
+        function selectCourseAndScroll(courseKey) {
+            const radios = document.querySelectorAll('input[name="course_choice"]');
+            const bookingSection = document.getElementById('booking');
+            if (radios.length >= 2) {
+                if (courseKey === 'zero-basic') {
+                    radios[0].checked = true;
+                } else {
+                    radios[1].checked = true;
+                }
+                updateCourseCardStyles();
+            }
+            if (bookingSection) {
+                bookingSection.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // 同步更新課程單選卡片樣式
+        function updateCourseCardStyles() {
+            const cards = document.querySelectorAll('.course-option-card');
+            cards.forEach(function (card) {
+                const radio = card.querySelector('input[type="radio"]');
+                if (radio && radio.checked) {
+                    card.classList.add('choice-card-active');
+                } else {
+                    card.classList.remove('choice-card-active');
+                }
+            });
+        }
+
+        // 同步更新偏好日子多選標籤樣式
+        function updateDayPillStyles() {
+            const pills = document.querySelectorAll('.day-pill');
+            pills.forEach(function (pill) {
+                const checkbox = pill.querySelector('input[type="checkbox"]');
+                const span = pill.querySelector('span');
+                if (checkbox && span) {
+                    if (checkbox.checked) {
+                        span.classList.remove('bg-white', 'text-charcoal', 'border-charcoal/15');
+                        span.classList.add('bg-charcoal', 'text-cream', 'border-charcoal');
+                    } else {
+                        span.classList.remove('bg-charcoal', 'text-cream', 'border-charcoal');
+                        span.classList.add('bg-white', 'text-charcoal', 'border-charcoal/15');
+                    }
+                }
+            });
+        }
+
+        // 同步更新早上／下午時段卡片樣式
+        function updateSlotCardStyles() {
+            const cards = document.querySelectorAll('.slot-card');
+            cards.forEach(function (card) {
+                const checkbox = card.querySelector('input[type="checkbox"]');
+                if (checkbox && checkbox.checked) {
+                    card.classList.add('choice-card-active');
+                } else {
+                    card.classList.remove('choice-card-active');
+                }
+            });
+        }
+
+        // 讀取並顯示瀏覽器 localStorage 已儲存的預約紀錄
+        function renderSavedHistory() {
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                const box = document.getElementById('saved-history-box');
+                const preview = document.getElementById('saved-history-preview');
+                if (saved && box && preview) {
+                    const data = JSON.parse(saved);
+                    preview.textContent = data.name + '｜' + data.course + '｜' + data.slots.join('、') + '（' + data.participants + '）';
+                    box.classList.remove('hidden');
+                } else if (box) {
+                    box.classList.add('hidden');
+                }
+            } catch (e) {
+                console.warn('無法讀取本機紀錄:', e);
+            }
+        }
+
+        // 清除瀏覽器儲存的預約紀錄
+        function clearSavedBooking() {
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+                renderSavedHistory();
+            } catch (e) {
+                console.warn('無法清除本機紀錄:', e);
+            }
+        }
+
+        // 複製聯絡範本
+        function copyContactInfo() {
+            const template = "你好 COOL CUT STUDIO！我想登記新蒲崗 Trium Lab 首輪小班剪髮體驗優先名額（早上／下午時段）。";
+            safeCopyToClipboard(template, function () {
+                const toast = document.getElementById('copy-toast');
+                if (toast) {
+                    toast.classList.remove('hidden');
+                    setTimeout(function () {
+                        toast.classList.add('hidden');
+                    }, 4000);
+                }
+            });
+        }
+
+        // 複製生成的預約摘要
+        function copyBookingSummary() {
+            const summaryEl = document.getElementById('booking-summary-text');
+            if (!summaryEl) return;
+            safeCopyToClipboard(summaryEl.textContent, function () {
+                const msg = document.getElementById('summary-copied-msg');
+                if (msg) {
+                    msg.classList.remove('hidden');
+                    setTimeout(function () {
+                        msg.classList.add('hidden');
+                    }, 4500);
+                }
+            });
+        }
+
+        // 重設表單顯示以便修改資料
+        function resetBookingForm() {
+            const result = document.getElementById('booking-result');
+            if (result) result.classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // 1. 設定頁尾年份
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) {
+                yearEl.textContent = new Date().getFullYear();
+            }
+
+            // 初始化選項狀態與本機紀錄
+            updateCourseCardStyles();
+            updateDayPillStyles();
+            updateSlotCardStyles();
+            renderSavedHistory();
+
+            // 綁定課程單選卡片變更事件
+            document.querySelectorAll('input[name="course_choice"]').forEach(function (radio) {
+                radio.addEventListener('change', updateCourseCardStyles);
+            });
+
+            // 綁定偏好日子多選變更事件
+            document.querySelectorAll('input[name="preferred_days"]').forEach(function (cb) {
+                cb.addEventListener('change', function () {
+                    updateDayPillStyles();
+                    const dayErr = document.getElementById('day-error-msg');
+                    if (dayErr) dayErr.classList.add('hidden');
+                });
+            });
+
+            // 綁定早上／下午時段變更事件
+            document.querySelectorAll('input[name="preferred_slots"]').forEach(function (cb) {
+                cb.addEventListener('change', function () {
+                    updateSlotCardStyles();
+                    const slotErr = document.getElementById('slot-error-msg');
+                    if (slotErr) slotErr.classList.add('hidden');
+                });
+            });
+
+            // 2. 手機版導航選單開關
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', function () {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                mobileLinks.forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 3. 課程分類篩選功能
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const courseCards = document.querySelectorAll('.course-card');
+
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    filterBtns.forEach(function (b) {
+                        b.classList.remove('bg-charcoal', 'text-cream');
+                        b.classList.add('bg-sand', 'text-charcoal');
+                    });
+                    btn.classList.remove('bg-sand', 'text-charcoal');
+                    btn.classList.add('bg-charcoal', 'text-cream');
+
+                    courseCards.forEach(function (card) {
+                        const cardCategory = card.getAttribute('data-category');
+                        if (filterValue === 'all' || cardCategory === filterValue) {
+                            card.style.display = 'flex';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 4. 互動式首輪優先預約登記表單提交處理
+            const bookingForm = document.getElementById('booking-form');
+            const bookingResult = document.getElementById('booking-result');
+            const summaryTextEl = document.getElementById('booking-summary-text');
+
+            if (bookingForm && bookingResult && summaryTextEl) {
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    const name = document.getElementById('student-name').value.trim();
+                    const contact = document.getElementById('student-contact').value.trim();
+                    const selectedCourseEl = document.querySelector('input[name="course_choice"]:checked');
+                    const course = selectedCourseEl ? selectedCourseEl.value : '零基礎入門體驗班（約 2 小時）';
+
+                    const selectedDays = Array.from(document.querySelectorAll('input[name="preferred_days"]:checked')).map(function (el) {
+                        return el.value;
+                    });
+                    const selectedSlots = Array.from(document.querySelectorAll('input[name="preferred_slots"]:checked')).map(function (el) {
+                        return el.value;
+                    });
+
+                    // 驗證至少選擇一個偏好日子與一個預設時段
+                    if (selectedDays.length === 0) {
+                        const dayErr = document.getElementById('day-error-msg');
+                        if (dayErr) dayErr.classList.remove('hidden');
+                        return;
+                    }
+                    if (selectedSlots.length === 0) {
+                        const slotErr = document.getElementById('slot-error-msg');
+                        if (slotErr) slotErr.classList.remove('hidden');
+                        return;
+                    }
+
+                    const participants = document.getElementById('participants').value;
+                    const notes = document.getElementById('notes').value.trim();
+
+                    // 儲存至瀏覽器 localStorage
+                    try {
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                            name: name,
+                            contactType: currentContactType,
+                            contact: contact,
+                            course: course,
+                            days: selectedDays,
+                            slots: selectedSlots,
+                            participants: participants,
+                            notes: notes,
+                            savedAt: new Date().toISOString()
+                        }));
+                        renderSavedHistory();
+                    } catch (err) {
+                        console.warn('儲存紀錄略過:', err);
+                    }
+
+                    const summary = [
+                        "【COOL CUT STUDIO 首輪小班優先名額登記】",
+                        "• 聯絡稱呼：" + name,
+                        "• 聯絡方式（" + currentContactType + "）：" + contact,
+                        "• 選擇課程：" + course,
+                        "• 偏好日子：" + selectedDays.join("、"),
+                        "• 預設時段：" + selectedSlots.join("、"),
+                        "• 登記人數：" + participants + "（建議 4–6 人小班）",
+                        "• 上課地點：新蒲崗 Trium Lab",
+                        notes ? "• 備註重點：" + notes : "• 備註重點：無"
+                    ].join("\n");
+
+                    summaryTextEl.textContent = summary;
+                    bookingResult.classList.remove('hidden');
+                    bookingResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
